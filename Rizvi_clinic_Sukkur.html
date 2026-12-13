@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizvi clinic Sukkur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b3a42; --teal:#0e7c86; --mint:#dff1ee; --paper:#fbfdfc;
+  --amber:#f2b134; --line:#cfe3df; --muted:#4f6b70; --err:#b3261e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:'Bricolage Grotesque',Manrope,system-ui,sans-serif;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+nav{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+nav h2{font-size:1.5rem}
+nav h2 span{color:var(--amber)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hello{font-size:.95rem}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid #ffffff66}
+.btn-teal{background:var(--teal);color:#fff}
+
+.hero{background:linear-gradient(135deg,var(--ink) 0%,var(--teal) 100%);color:#fff;padding:88px 0 96px}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;max-width:14ch}
+.hero p{font-size:1.2rem;margin:16px 0 30px;max-width:44ch;opacity:.92}
+
+.stats{background:var(--mint)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:28px;padding-bottom:28px;gap:12px}
+.stats h3{font-size:2rem;color:var(--teal)}
+.stats p{color:var(--muted);font-weight:600}
+
+section.block{padding:64px 0}
+section.block>.wrap>h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.card span{font-size:2rem;display:block;margin-bottom:8px}
+.card h3{font-size:1.15rem;margin-bottom:4px}
+.card p{color:var(--muted)}
+
+.docs{background:var(--mint)}
+.doc{background:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:6px}
+.doc h3{font-size:1.2rem}
+.doc .role{color:var(--muted);font-weight:600}
+.doc .btn{margin-top:12px;align-self:flex-start}
+.number{margin-top:12px;font-size:1.25rem;font-weight:800;color:var(--teal);text-decoration:none}
+.number small{display:block;font-size:.85rem;font-weight:600;color:var(--muted)}
+
+footer{background:var(--ink);color:#cfe3df;text-align:center;padding:26px 20px;font-size:.95rem}
+
+/* login / signup popup */
+.overlay{position:fixed;inset:0;background:rgba(11,58,66,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:420px;padding:26px;position:relative;max-height:94vh;overflow:auto}
+.close{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.8rem;cursor:pointer;color:var(--muted)}
+.tabs{display:flex;gap:6px;background:var(--mint);padding:5px;border-radius:999px;margin:6px 0 18px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;padding:9px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--teal);color:#fff}
+.note{background:var(--mint);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:.92rem;margin:12px 0 4px}
+input{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px}
+input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #0e7c8633}
+.error{color:var(--err);font-weight:600;font-size:.92rem;margin-top:12px;min-height:1.2em}
+.modal .btn{width:100%;margin-top:14px}
+.hidden{display:none!important}
+
+@media (max-width:560px){
+  .stats h3{font-size:1.5rem}
+  .hello{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <h2>Care <span>Plus</span></h2>
+    <div class="nav-right">
+      <span class="hello hidden" id="hello"></span>
+      <button class="btn btn-ghost" id="loginBtn">Log in</button>
+      <button class="btn btn-amber" id="signupBtn">Sign up</button>
+      <button class="btn btn-ghost hidden" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Your health comes first</h1>
+    <p>Caring doctors, modern clinic. Create a free account to contact our doctors directly.</p>
+    <a class="btn btn-amber" href="#doctors">Book appointment</a>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="wrap">
+    <div><h3>15+</h3><p>Doctors</p></div>
+    <div><h3>24/7</h3><p>Support</p></div>
+    <div><h3>5k+</h3><p>Patients</p></div>
+  </div>
+</section>
+
+<section class="block services">
+  <div class="wrap">
+    <h2>Our services</h2>
+    <p class="sub">Everything you need, under one roof.</p>
+    <div class="grid">
+      <div class="card"><span>🩺</span><h3>General checkup</h3><p>Complete health examination</p></div>
+      <div class="card"><span>🦷</span><h3>Dental care</h3><p>Healthy teeth, bright smile</p></div>
+      <div class="card"><span>🧪</span><h3>Lab tests</h3><p>Fast and accurate reports</p></div>
+      <div class="card"><span>💊</span><h3>Pharmacy</h3><p>All medicines in one place</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block docs" id="doctors">
+  <div class="wrap">
+    <h2>Meet our doctors 🥼</h2>
+    <p class="sub">Log in to see a doctor’s phone number.</p>
+    <div class="grid" id="doctorGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <p>We are based in Sukkur, Sindh, Pakistan.</p>
+  <p class="ph">📞 +92 314 7197600</p>
+  <p class="ph">📞 +92 329 2686026</p>
+  <p>📩 +92 313 3678192</p>
+  <div class="social">
+    <a href="#">🎵 TikTok</a><a href="#">📸 Instagram</a><a href="#">📘 Facebook</a>
+    <a href="#">▶️ YouTube</a><a href="#">💬 WhatsApp</a><a href="#">🐦 Twitter</a>
+  </div>
+  <p>✉ info@sukkurmall.com</p>
+  <p style="color:#aaa;font-size:12px">© 2026 The Sukkur Mall. All Rights Reserved.</p>
+</footer>
+
+<!-- Login / signup popup -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+    <h2 id="modalTitle">Welcome</h2>
+    <div class="tabs">
+      <button type="button" id="tabSignup">Sign up</button>
+      <button type="button" id="tabLogin">Log in</button>
+    </div>
+    <div class="note hidden" id="needLogin">Please sign up or log in to see the doctor’s number.</div>
+
+    <div id="signupForm">
+      <label for="sName">Full name</label>
+      <input id="sName" autocomplete="name">
+      <label for="sPhone">Your phone number</label>
+      <input id="sPhone" type="tel" autocomplete="tel">
+      <label for="sEmail">Email</label>
+      <input id="sEmail" type="email" autocomplete="email">
+      <label for="sPass">Password (at least 6 characters)</label>
+      <input id="sPass" type="password" autocomplete="new-password">
+      <button type="button" class="btn btn-teal" id="doSignup">Create account</button>
+    </div>
+
+    <div id="loginForm" class="hidden">
+      <label for="lEmail">Email</label>
+      <input id="lEmail" type="email" autocomplete="email">
+      <label for="lPass">Password</label>
+      <input id="lPass" type="password" autocomplete="current-password">
+      <button type="button" class="btn btn-teal" id="doLogin">Log in</button>
+    </div>
+
+    <p class="error" id="err" role="alert"></p>
+  </div>
+</div>
+
+<script>
+/* ====== DOCTORS: put the real phone numbers here ====== */
+const DOCTORS = [
+  { id: 1, name: "Dr. Arsalan Soomro", role: "Dentist", phone: "0314-7197600" },
+  { id: 2, name: "Dr. Shaikh Uzair",   role: "MBBS",    phone: "0316-3206364" },
+  { id: 3, name: "Dr. Sumair khan kalhoro",   role: "Eye specialist", phone: "0313-3678192" }
+];
+/* ====================================================== */
+
+const $ = id => document.getElementById(id);
+let pendingDoctor = null;   // doctor the visitor clicked before logging in
+
+/* ---- storage helpers (data stays in this browser) ---- */
+function load(key, fallback){
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function save(key, value){
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch(e){ return false; }
+}
+const getUsers  = () => load("cp_users", []);
+const getActive = () => load("cp_active", null);
+
+async function hash(text){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return "plain:" + text;
+}
+
+/* ---- doctors ---- */
+function initials(name){
+  return name.replace(/^Dr\.?\s*/i,"").split(" ").map(w => w[0]).slice(0,2).join("").toUpperCase();
+}
+function renderDoctors(){
+  const user = getActive();
+  $("doctorGrid").innerHTML = DOCTORS.map(d => `
+    <div class="doc">
+      <div class="avatar">${initials(d.name)}</div>
+      <h3>${d.name}</h3>
+      <div class="role">${d.role}</div>
+      ${user
+        ? `<a class="number" href="tel:${d.phone.replace(/[^0-9+]/g,"")}">${d.phone}<small>Tap to call</small></a>`
+        : `<button class="btn btn-teal" data-doc="${d.id}">View number</button>`}
+    </div>`).join("");
+  document.querySelectorAll("[data-doc]").forEach(b =>
+    b.addEventListener("click", () => { pendingDoctor = b.dataset.doc; openModal("login", true); }));
+}
+
+/* ---- navbar state ---- */
+function renderNav(){
+  const user = getActive();
+  $("hello").classList.toggle("hidden", !user);
+  $("logoutBtn").classList.toggle("hidden", !user);
+  $("loginBtn").classList.toggle("hidden", !!user);
+  $("signupBtn").classList.toggle("hidden", !!user);
+  if (user) $("hello").textContent = "Hi, " + user.name.split(" ")[0];
+}
+
+/* ---- popup ---- */
+function setTab(which){
+  const signup = which === "signup";
+  $("signupForm").classList.toggle("hidden", !signup);
+  $("loginForm").classList.toggle("hidden", signup);
+  $("tabSignup").classList.toggle("on", signup);
+  $("tabLogin").classList.toggle("on", !signup);
+  $("modalTitle").textContent = signup ? "Create your account" : "Welcome back";
+  $("err").textContent = "";
+}
+function openModal(tab, needNumber){
+  setTab(tab);
+  $("needLogin").classList.toggle("hidden", !needNumber);
+  $("overlay").classList.add("open");
+  setTimeout(() => $(tab === "signup" ? "sName" : "lEmail").focus(), 30);
+}
+function closeModal(){ $("overlay").classList.remove("open"); }
+
+function finishLogin(user){
+  save("cp_active", { name:user.name, email:user.email });
+  closeModal();
+  renderNav();
+  renderDoctors();
+  if (pendingDoctor){
+    pendingDoctor = null;
+    $("doctors").scrollIntoView();
+  }
+}
+
+/* ---- sign up ---- */
+async function signup(){
+  const name  = $("sName").value.trim();
+  const phone = $("sPhone").value.trim();
+  const email = $("sEmail").value.trim().toLowerCase();
+  const pass  = $("sPass").value;
+  const err = $("err");
+
+  if (name.length < 2) return err.textContent = "Please enter your full name.";
+  if (!/^[0-9+\-\s]{7,15}$/.test(phone)) return err.textContent = "Please enter a valid phone number.";
+  if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = "Please enter a valid email address.";
+  if (pass.length < 6) return err.textContent = "Password must be at least 6 characters.";
+
+  const users = getUsers();
+  if (users.some(u => u.email === email)) return err.textContent = "This email already has an account. Try logging in.";
+
+  const user = { name, phone, email, pass: await hash(pass) };
+  users.push(user);
+  if (!save("cp_users", users)) return err.textContent = "Could not save your account. Allow site data in your browser and try again.";
+  ["sName","sPhone","sEmail","sPass"].forEach(i => $(i).value = "");
+  finishLogin(user);
+}
+
+/* ---- log in ---- */
+async function login(){
+  const email = $("lEmail").value.trim().toLowerCase();
+  const pass  = $("lPass").value;
+  const err = $("err");
+  if (!email || !pass) return err.textContent = "Enter your email and password.";
+  const h = await hash(pass);
+  const user = getUsers().find(u => u.email === email && u.pass === h);
+  if (!user) return err.textContent = "Email or password is wrong. No account yet? Use Sign up.";
+  $("lEmail").value = ""; $("lPass").value = "";
+  finishLogin(user);
+}
+
+/* ---- events ---- */
+$("loginBtn").addEventListener("click",  () => openModal("login"));
+$("signupBtn").addEventListener("click", () => openModal("signup"));
+$("logoutBtn").addEventListener("click", () => { save("cp_active", null); renderNav(); renderDoctors(); });
+$("closeBtn").addEventListener("click", closeModal);
+$("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+$("tabSignup").addEventListener("click", () => setTab("signup"));
+$("tabLogin").addEventListener("click",  () => setTab("login"));
+$("doSignup").addEventListener("click", signup);
+$("doLogin").addEventListener("click", login);
+["sName","sPhone","sEmail","sPass"].forEach(i => $(i).addEventListener("keydown", e => { if (e.key==="Enter") signup(); }));
+["lEmail","lPass"].forEach(i => $(i).addEventListener("keydown", e => { if (e.key==="Enter") login(); }));
+
+renderNav();
+renderDoctors();
+</script>
+</body>
+</html>
